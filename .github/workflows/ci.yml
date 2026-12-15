@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Correctness tests (50k rows, ClickHouse layouts + Postgres parity)
-        run: pytest -q
+        run: python -m pytest -q
       - name: Small end-to-end benchmark run (200k rows)
         run: python -m bench.run --scale 200000 --runs 3 --warmup 1 --concurrency-seconds 2 --concurrency-levels 1,4 --dedup-rows 100000 --out ci-smoke.json
       - name: Render report from the smoke run
