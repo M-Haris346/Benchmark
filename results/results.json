@@ -1,0 +1,1233 @@
+{
+  "started_at": "2026-12-15T07:58:43+00:00",
+  "machine": {
+    "cpus": 2,
+    "memory_gb": 7.8,
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "scale": 10000000,
+  "settings": {
+    "scale": 10000000,
+    "data_dir": "/home/claude/chdata_10m",
+    "runs": 15,
+    "warmup": 2,
+    "concurrency_seconds": 15.0,
+    "concurrency_levels": "1,2,4,8,16",
+    "dedup_rows": 2000000,
+    "out": "results.json"
+  },
+  "clickhouse_version": "26.11.1.1",
+  "clickhouse_load": {
+    "scale": 10000000,
+    "companies_upper_bound": 2000000,
+    "generate_leads_s": 23.7,
+    "generate_signals_s": 7.4,
+    "signals_rows": 30000000,
+    "insert_leads_by_filter_s": 11.8,
+    "insert_leads_by_filter_rows_per_s": 844758,
+    "insert_leads_tuned_s": 14.9,
+    "insert_leads_tuned_rows_per_s": 669391,
+    "optimize_leads_by_id_s": 6.6,
+    "optimize_leads_by_filter_s": 9.3,
+    "optimize_leads_tuned_s": 10.5,
+    "optimize_signals_s": 2.0,
+    "total_s": 86.4
+  },
+  "clickhouse_storage": [
+    {
+      "table": "leads_by_filter",
+      "rows": 10000000,
+      "parts": 1,
+      "compressed": 759651955,
+      "uncompressed": 1806212037,
+      "skip_index_bytes": 0,
+      "primary_key_bytes": 15511,
+      "compression_ratio": 2.38,
+      "compressed_bytes_per_row": 76.0,
+      "uncompressed_bytes_per_row": 180.6
+    },
+    {
+      "table": "leads_by_id",
+      "rows": 10000000,
+      "parts": 1,
+      "compressed": 887432783,
+      "uncompressed": 1806101589,
+      "skip_index_bytes": 0,
+      "primary_key_bytes": 9808,
+      "compression_ratio": 2.04,
+      "compressed_bytes_per_row": 88.7,
+      "uncompressed_bytes_per_row": 180.6
+    },
+    {
+      "table": "leads_tuned",
+      "rows": 10000000,
+      "parts": 1,
+      "compressed": 759654385,
+      "uncompressed": 1806212133,
+      "skip_index_bytes": 10460976,
+      "primary_key_bytes": 15511,
+      "compression_ratio": 2.38,
+      "compressed_bytes_per_row": 76.0,
+      "uncompressed_bytes_per_row": 180.6
+    },
+    {
+      "table": "signals",
+      "rows": 30000000,
+      "parts": 7,
+      "compressed": 224485773,
+      "uncompressed": 300059116,
+      "skip_index_bytes": 0,
+      "primary_key_bytes": 19036,
+      "compression_ratio": 1.34,
+      "compressed_bytes_per_row": 7.5,
+      "uncompressed_bytes_per_row": 10.0
+    }
+  ],
+  "clickhouse_columns": [
+    {
+      "name": "email",
+      "type": "String",
+      "compressed": 133463201,
+      "uncompressed": 324467138,
+      "ratio": 2.43
+    },
+    {
+      "name": "company_domain",
+      "type": "String",
+      "compressed": 113090327,
+      "uncompressed": 304178892,
+      "ratio": 2.69
+    },
+    {
+      "name": "full_name",
+      "type": "String",
+      "compressed": 83171080,
+      "uncompressed": 195030766,
+      "ratio": 2.34
+    },
+    {
+      "name": "company_name",
+      "type": "String",
+      "compressed": 78050306,
+      "uncompressed": 205671287,
+      "ratio": 2.64
+    },
+    {
+      "name": "lead_id",
+      "type": "UInt64",
+      "compressed": 49657789,
+      "uncompressed": 80000000,
+      "ratio": 1.61
+    },
+    {
+      "name": "title",
+      "type": "String",
+      "compressed": 49071787,
+      "uncompressed": 243879160,
+      "ratio": 4.97
+    },
+    {
+      "name": "tech_tags",
+      "type": "Array(LowCardinality(String))",
+      "compressed": 47646552,
+      "uncompressed": 106740976,
+      "ratio": 2.24
+    },
+    {
+      "name": "phone",
+      "type": "String",
+      "compressed": 47635142,
+      "uncompressed": 115993304,
+      "ratio": 2.44
+    },
+    {
+      "name": "updated_at",
+      "type": "DateTime",
+      "compressed": 40172717,
+      "uncompressed": 40000000,
+      "ratio": 1.0
+    },
+    {
+      "name": "company_id",
+      "type": "UInt32",
+      "compressed": 31325533,
+      "uncompressed": 40000000,
+      "ratio": 1.28
+    },
+    {
+      "name": "last_verified_at",
+      "type": "Date",
+      "compressed": 20068595,
+      "uncompressed": 20000000,
+      "ratio": 1.0
+    },
+    {
+      "name": "founded_year",
+      "type": "UInt16",
+      "compressed": 14574402,
+      "uncompressed": 20000000,
+      "ratio": 1.37
+    },
+    {
+      "name": "lead_score",
+      "type": "UInt8",
+      "compressed": 10043131,
+      "uncompressed": 10000000,
+      "ratio": 1.0
+    },
+    {
+      "name": "intent_score",
+      "type": "UInt8",
+      "compressed": 10025422,
+      "uncompressed": 10000000,
+      "ratio": 1.0
+    },
+    {
+      "name": "department",
+      "type": "LowCardinality(String)",
+      "compressed": 8616896,
+      "uncompressed": 10038309,
+      "ratio": 1.16
+    },
+    {
+      "name": "source",
+      "type": "LowCardinality(String)",
+      "compressed": 5783022,
+      "uncompressed": 10038260,
+      "ratio": 1.74
+    },
+    {
+      "name": "email_status",
+      "type": "LowCardinality(String)",
+      "compressed": 5727182,
+      "uncompressed": 10038261,
+      "ratio": 1.75
+    },
+    {
+      "name": "funding_stage",
+      "type": "LowCardinality(String)",
+      "compressed": 5638006,
+      "uncompressed": 10038278,
+      "ratio": 1.78
+    },
+    {
+      "name": "grade",
+      "type": "LowCardinality(String)",
+      "compressed": 5533642,
+      "uncompressed": 10038236,
+      "ratio": 1.81
+    },
+    {
+      "name": "seniority",
+      "type": "LowCardinality(String)",
+      "compressed": 183132,
+      "uncompressed": 10019640,
+      "ratio": 54.71
+    },
+    {
+      "name": "employee_band",
+      "type": "UInt8",
+      "compressed": 72107,
+      "uncompressed": 10000000,
+      "ratio": 138.68
+    },
+    {
+      "name": "industry",
+      "type": "LowCardinality(String)",
+      "compressed": 54464,
+      "uncompressed": 10019839,
+      "ratio": 183.97
+    },
+    {
+      "name": "country",
+      "type": "LowCardinality(String)",
+      "compressed": 47520,
+      "uncompressed": 10019691,
+      "ratio": 210.85
+    }
+  ],
+  "lookup_params": {
+    "email": "lucas.schmidt@vertextech-855193.in",
+    "domain": "trueholdings-1982763.in"
+  },
+  "data_profile": {
+    "distinct_companies": 946001,
+    "max_leads_per_company": 1173,
+    "median_leads_per_company": 10.0,
+    "top_countries_pct": [
+      {
+        "country": "US",
+        "pct": 32.2
+      },
+      {
+        "country": "UK",
+        "pct": 8.6
+      },
+      {
+        "country": "IN",
+        "pct": 6.6
+      },
+      {
+        "country": "DE",
+        "pct": 5.7
+      },
+      {
+        "country": "CA",
+        "pct": 4.7
+      }
+    ],
+    "grade_pct": [
+      {
+        "grade": "A",
+        "pct": 7.6
+      },
+      {
+        "grade": "A+",
+        "pct": 0.9
+      },
+      {
+        "grade": "B",
+        "pct": 24.9
+      },
+      {
+        "grade": "C",
+        "pct": 37.4
+      },
+      {
+        "grade": "D",
+        "pct": 29.2
+      }
+    ],
+    "email_missing_pct": 30.0,
+    "phone_missing_pct": 70.0,
+    "a_plus_without_email": 4,
+    "matches_q1": 4881,
+    "matches_q2": 765
+  },
+  "clickhouse_queries": {
+    "q1_common_filter": {
+      "what": "Top 50 VPs and C-levels at 51-500 person US SaaS companies with a valid email",
+      "why": "The everyday search. Filters match the leading columns of the filter-ordered layout.",
+      "layouts": {
+        "leads_by_id": {
+          "runs": 15,
+          "p50_ms": 115.21,
+          "p95_ms": 128.27,
+          "min_ms": 86.15,
+          "max_ms": 128.27,
+          "rows_read": 10396527,
+          "bytes_read": 97971090,
+          "result_rows": 50,
+          "result_sha1": "9103478c3ac2",
+          "first_ids": [
+            "8462548",
+            "2010850",
+            "6256221",
+            "7408177",
+            "8865751"
+          ]
+        },
+        "leads_by_filter": {
+          "runs": 15,
+          "p50_ms": 11.27,
+          "p95_ms": 13.42,
+          "min_ms": 9.81,
+          "max_ms": 13.42,
+          "rows_read": 65536,
+          "bytes_read": 2323284,
+          "result_rows": 50,
+          "result_sha1": "9103478c3ac2",
+          "first_ids": [
+            "8462548",
+            "2010850",
+            "6256221",
+            "7408177",
+            "8865751"
+          ]
+        },
+        "leads_tuned": {
+          "runs": 15,
+          "p50_ms": 12.88,
+          "p95_ms": 14.05,
+          "min_ms": 11.27,
+          "max_ms": 14.05,
+          "rows_read": 65536,
+          "bytes_read": 2323284,
+          "result_rows": 50,
+          "result_sha1": "9103478c3ac2",
+          "first_ids": [
+            "8462548",
+            "2010850",
+            "6256221",
+            "7408177",
+            "8865751"
+          ]
+        }
+      }
+    },
+    "q2_niche_filter": {
+      "what": "Top 50 founders at fintech companies in Pakistan",
+      "why": "A rare combination: few matching rows. Index pruning matters most here.",
+      "layouts": {
+        "leads_by_id": {
+          "runs": 15,
+          "p50_ms": 77.99,
+          "p95_ms": 89.14,
+          "min_ms": 69.53,
+          "max_ms": 89.14,
+          "rows_read": 10401408,
+          "bytes_read": 71162918,
+          "result_rows": 50,
+          "result_sha1": "6aa97f52e2a9",
+          "first_ids": [
+            "5243547",
+            "2607328",
+            "9055092",
+            "3869123",
+            "5476576"
+          ]
+        },
+        "leads_by_filter": {
+          "runs": 15,
+          "p50_ms": 8.43,
+          "p95_ms": 9.87,
+          "min_ms": 7.11,
+          "max_ms": 9.87,
+          "rows_read": 32768,
+          "bytes_read": 1168237,
+          "result_rows": 50,
+          "result_sha1": "6aa97f52e2a9",
+          "first_ids": [
+            "5243547",
+            "2607328",
+            "9055092",
+            "3869123",
+            "5476576"
+          ]
+        },
+        "leads_tuned": {
+          "runs": 15,
+          "p50_ms": 8.01,
+          "p95_ms": 8.88,
+          "min_ms": 6.65,
+          "max_ms": 8.88,
+          "rows_read": 32768,
+          "bytes_read": 1168237,
+          "result_rows": 50,
+          "result_sha1": "6aa97f52e2a9",
+          "first_ids": [
+            "5243547",
+            "2607328",
+            "9055092",
+            "3869123",
+            "5476576"
+          ]
+        }
+      }
+    },
+    "q3_tech_tag": {
+      "what": "Top 50 A/A+ leads at companies using Snowflake in the US, UK or Germany, by intent",
+      "why": "Filters on an array column that is not in the sort key.",
+      "layouts": {
+        "leads_by_id": {
+          "runs": 15,
+          "p50_ms": 194.55,
+          "p95_ms": 221.87,
+          "min_ms": 183.63,
+          "max_ms": 221.87,
+          "rows_read": 10393216,
+          "bytes_read": 177177174,
+          "result_rows": 50,
+          "result_sha1": "b24c856a615f",
+          "first_ids": [
+            "37240",
+            "107126",
+            "170260",
+            "328270",
+            "334391"
+          ]
+        },
+        "leads_by_filter": {
+          "runs": 15,
+          "p50_ms": 105.35,
+          "p95_ms": 122.13,
+          "min_ms": 93.49,
+          "max_ms": 122.13,
+          "rows_read": 4972544,
+          "bytes_read": 83093447,
+          "result_rows": 50,
+          "result_sha1": "b24c856a615f",
+          "first_ids": [
+            "37240",
+            "107126",
+            "170260",
+            "328270",
+            "334391"
+          ]
+        },
+        "leads_tuned": {
+          "runs": 15,
+          "p50_ms": 101.55,
+          "p95_ms": 108.58,
+          "min_ms": 87.57,
+          "max_ms": 108.58,
+          "rows_read": 4972544,
+          "bytes_read": 83588368,
+          "result_rows": 50,
+          "result_sha1": "b24c856a615f",
+          "first_ids": [
+            "37240",
+            "107126",
+            "170260",
+            "328270",
+            "334391"
+          ]
+        }
+      }
+    },
+    "q4_no_key_prefix": {
+      "what": "Top 50 A+ VPs anywhere, by intent",
+      "why": "No filter on the first sort-key column, so the sort key cannot prune. Worst case for a layout.",
+      "layouts": {
+        "leads_by_id": {
+          "runs": 15,
+          "p50_ms": 79.71,
+          "p95_ms": 90.55,
+          "min_ms": 73.28,
+          "max_ms": 90.55,
+          "rows_read": 10344064,
+          "bytes_read": 86404733,
+          "result_rows": 50,
+          "result_sha1": "5f992ba54c2c",
+          "first_ids": [
+            "21924",
+            "25046",
+            "37240",
+            "37563",
+            "97216"
+          ]
+        },
+        "leads_by_filter": {
+          "runs": 15,
+          "p50_ms": 63.86,
+          "p95_ms": 90.96,
+          "min_ms": 59.29,
+          "max_ms": 90.96,
+          "rows_read": 7926424,
+          "bytes_read": 71718663,
+          "result_rows": 50,
+          "result_sha1": "5f992ba54c2c",
+          "first_ids": [
+            "21924",
+            "25046",
+            "37240",
+            "37563",
+            "97216"
+          ]
+        },
+        "leads_tuned": {
+          "runs": 15,
+          "p50_ms": 65.52,
+          "p95_ms": 71.62,
+          "min_ms": 58.96,
+          "max_ms": 71.62,
+          "rows_read": 7926421,
+          "bytes_read": 71939031,
+          "result_rows": 50,
+          "result_sha1": "5f992ba54c2c",
+          "first_ids": [
+            "21924",
+            "25046",
+            "37240",
+            "37563",
+            "97216"
+          ]
+        }
+      }
+    },
+    "q5_facet_counts": {
+      "what": "Lead counts per country for SaaS leads with a valid email (the sidebar numbers)",
+      "why": "An aggregation over many rows, the kind dashboards and filter sidebars run constantly.",
+      "layouts": {
+        "leads_by_id": {
+          "runs": 15,
+          "p50_ms": 27.67,
+          "p95_ms": 39.68,
+          "min_ms": 23.93,
+          "max_ms": 39.68,
+          "rows_read": 10000000,
+          "bytes_read": 30000000,
+          "result_rows": 30,
+          "result_sha1": "fbf7b9769c0f",
+          "first_ids": [
+            "US",
+            "UK",
+            "IN",
+            "DE",
+            "CA"
+          ]
+        },
+        "leads_by_filter": {
+          "runs": 15,
+          "p50_ms": 11.4,
+          "p95_ms": 14.52,
+          "min_ms": 9.23,
+          "max_ms": 14.52,
+          "rows_read": 1483534,
+          "bytes_read": 4449840,
+          "result_rows": 30,
+          "result_sha1": "fbf7b9769c0f",
+          "first_ids": [
+            "US",
+            "UK",
+            "IN",
+            "DE",
+            "CA"
+          ]
+        },
+        "leads_tuned": {
+          "runs": 15,
+          "p50_ms": 9.7,
+          "p95_ms": 14.66,
+          "min_ms": 8.92,
+          "max_ms": 14.66,
+          "rows_read": 1483499,
+          "bytes_read": 4449735,
+          "result_rows": 30,
+          "result_sha1": "fbf7b9769c0f",
+          "first_ids": [
+            "US",
+            "UK",
+            "IN",
+            "DE",
+            "CA"
+          ]
+        }
+      }
+    },
+    "q6_email_lookup": {
+      "what": "Does this email already exist? (dedup check during ingestion)",
+      "why": "A point lookup on a column that is not in the sort key.",
+      "layouts": {
+        "leads_by_id": {
+          "runs": 15,
+          "p50_ms": 185.65,
+          "p95_ms": 195.81,
+          "min_ms": 177.89,
+          "max_ms": 195.81,
+          "rows_read": 10000000,
+          "bytes_read": 10018715,
+          "result_rows": 1,
+          "result_sha1": "069d76be34f2",
+          "first_ids": [
+            "5000000"
+          ]
+        },
+        "leads_by_filter": {
+          "runs": 15,
+          "p50_ms": 183.42,
+          "p95_ms": 215.13,
+          "min_ms": 175.08,
+          "max_ms": 215.13,
+          "rows_read": 10000000,
+          "bytes_read": 10048312,
+          "result_rows": 1,
+          "result_sha1": "069d76be34f2",
+          "first_ids": [
+            "5000000"
+          ]
+        },
+        "leads_tuned": {
+          "runs": 15,
+          "p50_ms": 10.6,
+          "p95_ms": 14.8,
+          "min_ms": 8.59,
+          "max_ms": 14.8,
+          "rows_read": 131072,
+          "bytes_read": 179384,
+          "result_rows": 1,
+          "result_sha1": "069d76be34f2",
+          "first_ids": [
+            "5000000"
+          ]
+        }
+      }
+    },
+    "q7_domain_lookup": {
+      "what": "All known contacts at one company domain (enrichment check)",
+      "why": "Another point lookup not on the sort key.",
+      "layouts": {
+        "leads_by_id": {
+          "runs": 15,
+          "p50_ms": 172.43,
+          "p95_ms": 190.6,
+          "min_ms": 162.85,
+          "max_ms": 190.6,
+          "rows_read": 10000000,
+          "bytes_read": 12671932,
+          "result_rows": 17,
+          "result_sha1": "437989fd08e3",
+          "first_ids": [
+            "191528",
+            "317724",
+            "961744",
+            "1401482",
+            "1880903"
+          ]
+        },
+        "leads_by_filter": {
+          "runs": 15,
+          "p50_ms": 175.02,
+          "p95_ms": 206.18,
+          "min_ms": 164.52,
+          "max_ms": 206.18,
+          "rows_read": 10000000,
+          "bytes_read": 11266495,
+          "result_rows": 17,
+          "result_sha1": "437989fd08e3",
+          "first_ids": [
+            "191528",
+            "317724",
+            "961744",
+            "1401482",
+            "1880903"
+          ]
+        },
+        "leads_tuned": {
+          "runs": 15,
+          "p50_ms": 9.41,
+          "p95_ms": 12.13,
+          "min_ms": 6.42,
+          "max_ms": 12.13,
+          "rows_read": 98304,
+          "bytes_read": 1482328,
+          "result_rows": 17,
+          "result_sha1": "437989fd08e3",
+          "first_ids": [
+            "191528",
+            "317724",
+            "961744",
+            "1401482",
+            "1880903"
+          ]
+        }
+      }
+    },
+    "q8_intent_join": {
+      "what": "Top 50 VP+ leads at companies with 3 or more hiring signals in the last 30 days",
+      "why": "Joins the intent-signal event table to the lead table.",
+      "layouts": {
+        "leads_by_id": {
+          "runs": 15,
+          "p50_ms": 111.62,
+          "p95_ms": 123.51,
+          "min_ms": 102.83,
+          "max_ms": 123.51,
+          "rows_read": 11359875,
+          "bytes_read": 117833958,
+          "result_rows": 50,
+          "result_sha1": "7fde1d94ca5e",
+          "first_ids": [
+            "19246",
+            "25046",
+            "50253",
+            "55243",
+            "55705"
+          ]
+        },
+        "leads_by_filter": {
+          "runs": 15,
+          "p50_ms": 107.74,
+          "p95_ms": 124.47,
+          "min_ms": 98.94,
+          "max_ms": 124.47,
+          "rows_read": 10016387,
+          "bytes_read": 95312546,
+          "result_rows": 50,
+          "result_sha1": "7fde1d94ca5e",
+          "first_ids": [
+            "19246",
+            "25046",
+            "50253",
+            "55243",
+            "55705"
+          ]
+        },
+        "leads_tuned": {
+          "runs": 15,
+          "p50_ms": 106.67,
+          "p95_ms": 119.99,
+          "min_ms": 94.19,
+          "max_ms": 119.99,
+          "rows_read": 10016387,
+          "bytes_read": 94408530,
+          "result_rows": 50,
+          "result_sha1": "7fde1d94ca5e",
+          "first_ids": [
+            "19246",
+            "25046",
+            "50253",
+            "55243",
+            "55705"
+          ]
+        }
+      }
+    }
+  },
+  "clickhouse_concurrency": [
+    {
+      "workers": 1,
+      "queries": 537,
+      "qps": 35.7,
+      "errors": 0,
+      "runs": 537,
+      "p50_ms": 10.77,
+      "p95_ms": 103.42,
+      "min_ms": 6.47,
+      "max_ms": 237.63
+    },
+    {
+      "workers": 2,
+      "queries": 552,
+      "qps": 36.5,
+      "errors": 0,
+      "runs": 552,
+      "p50_ms": 24.26,
+      "p95_ms": 132.29,
+      "min_ms": 6.64,
+      "max_ms": 340.62
+    },
+    {
+      "workers": 4,
+      "queries": 511,
+      "qps": 33.9,
+      "errors": 0,
+      "runs": 511,
+      "p50_ms": 104.59,
+      "p95_ms": 312.67,
+      "min_ms": 6.6,
+      "max_ms": 618.91
+    },
+    {
+      "workers": 8,
+      "queries": 489,
+      "qps": 32.0,
+      "errors": 0,
+      "runs": 489,
+      "p50_ms": 217.98,
+      "p95_ms": 550.1,
+      "min_ms": 7.1,
+      "max_ms": 1102.95
+    },
+    {
+      "workers": 16,
+      "queries": 542,
+      "qps": 35.1,
+      "errors": 0,
+      "runs": 542,
+      "p50_ms": 444.68,
+      "p95_ms": 1034.07,
+      "min_ms": 6.72,
+      "max_ms": 1783.73
+    }
+  ],
+  "clickhouse_condition_cache": {
+    "cache_off": {
+      "runs": 10,
+      "p50_ms": 188.15,
+      "p95_ms": 228.15,
+      "min_ms": 176.01,
+      "max_ms": 228.15,
+      "rows_read": 10000000
+    },
+    "cache_on_repeated": {
+      "runs": 10,
+      "p50_ms": 3.36,
+      "p95_ms": 3.82,
+      "min_ms": 2.89,
+      "max_ms": 3.82,
+      "rows_read": 8192
+    }
+  },
+  "clickhouse_dedup": {
+    "base_rows": 2000000,
+    "reingested_rows": 200000,
+    "count_plain": 2200000,
+    "count_final": 2000000,
+    "count_final_ms": {
+      "runs": 5,
+      "p50_ms": 219.28,
+      "p95_ms": 231.65,
+      "min_ms": 200.57,
+      "max_ms": 231.65
+    },
+    "count_plain_ms": {
+      "runs": 5,
+      "p50_ms": 1.18,
+      "p95_ms": 1.63,
+      "min_ms": 1.11,
+      "max_ms": 1.63
+    },
+    "newest_version_kept": true,
+    "optimize_final_s": 2.69,
+    "count_plain_after_optimize": 2000000
+  },
+  "clickhouse_small_inserts": {
+    "rows": 300,
+    "one_row_per_insert": {
+      "seconds": 0.5,
+      "active_parts": 300
+    },
+    "one_batch_insert": {
+      "seconds": 0.003,
+      "active_parts": 1
+    },
+    "note": "merges were stopped to show the raw part count each pattern creates"
+  },
+  "postgres_load": {
+    "copy_leads_s": 63.9,
+    "copy_signals_s": 33.3,
+    "create_indexes_s": 120.9,
+    "vacuum_analyze_s": 6.7
+  },
+  "postgres_storage": [
+    {
+      "table": "leads",
+      "rows": 10000000,
+      "heap_bytes": 2712731648,
+      "index_bytes": 1127260160,
+      "total_bytes": 3840778240,
+      "total_bytes_per_row": 384.1
+    },
+    {
+      "table": "signals",
+      "rows": 30000000,
+      "heap_bytes": 1778057216,
+      "index_bytes": 1391935488,
+      "total_bytes": 3170516992,
+      "total_bytes_per_row": 105.7
+    },
+    {
+      "index": "signals_type_ts_idx",
+      "bytes": 1391935488
+    },
+    {
+      "index": "leads_email_idx",
+      "bytes": 429342720
+    },
+    {
+      "index": "leads_pkey",
+      "bytes": 314589184
+    },
+    {
+      "index": "leads_domain_idx",
+      "bytes": 111681536
+    },
+    {
+      "index": "leads_company_idx",
+      "bytes": 91430912
+    },
+    {
+      "index": "leads_filter_idx",
+      "bytes": 73449472
+    },
+    {
+      "index": "leads_grade_intent_idx",
+      "bytes": 69517312
+    },
+    {
+      "index": "leads_tags_gin",
+      "bytes": 37249024
+    }
+  ],
+  "postgres_queries": {
+    "q1_common_filter": {
+      "runs": 15,
+      "p50_ms": 9.78,
+      "p95_ms": 14.43,
+      "min_ms": 6.52,
+      "max_ms": 14.43,
+      "result_rows": 50,
+      "first_ids": [
+        "8462548",
+        "2010850",
+        "6256221",
+        "7408177",
+        "8865751"
+      ],
+      "plan_top": [
+        "Limit  (cost=12375.01..12375.14 rows=50 width=59)",
+        "->  Sort  (cost=12375.01..12386.63 rows=4646 width=59)",
+        "Sort Key: lead_score DESC, lead_id",
+        "->  Index Scan using leads_filter_idx on leads  (cost=0.43..12220.68 rows=4646 width=59)"
+      ]
+    },
+    "q2_niche_filter": {
+      "runs": 15,
+      "p50_ms": 0.98,
+      "p95_ms": 3.49,
+      "min_ms": 0.78,
+      "max_ms": 3.49,
+      "result_rows": 50,
+      "first_ids": [
+        "5243547",
+        "2607328",
+        "9055092",
+        "3869123",
+        "5476576"
+      ],
+      "plan_top": [
+        "Limit  (cost=1032.30..1032.42 rows=50 width=59)",
+        "->  Sort  (cost=1032.30..1034.31 rows=803 width=59)",
+        "Sort Key: lead_score DESC, lead_id",
+        "->  Index Scan using leads_filter_idx on leads  (cost=0.43..1005.62 rows=803 width=59)"
+      ]
+    },
+    "q3_tech_tag": {
+      "runs": 15,
+      "p50_ms": 162.1,
+      "p95_ms": 196.95,
+      "min_ms": 155.78,
+      "max_ms": 196.95,
+      "result_rows": 50,
+      "first_ids": [
+        "37240",
+        "107126",
+        "170260",
+        "328270",
+        "334391"
+      ],
+      "plan_top": [
+        "Limit  (cost=27124.21..27124.33 rows=50 width=59)",
+        "->  Sort  (cost=27124.21..27144.30 rows=8037 width=59)",
+        "Sort Key: intent_score DESC, lead_id",
+        "->  Bitmap Heap Scan on leads  (cost=8331.44..26857.22 rows=8037 width=59)"
+      ]
+    },
+    "q4_no_key_prefix": {
+      "runs": 15,
+      "p50_ms": 1.87,
+      "p95_ms": 2.88,
+      "min_ms": 1.71,
+      "max_ms": 2.88,
+      "result_rows": 50,
+      "first_ids": [
+        "21924",
+        "25046",
+        "37240",
+        "37563",
+        "97216"
+      ],
+      "plan_top": [
+        "Limit  (cost=834.17..1644.66 rows=50 width=59)",
+        "->  Incremental Sort  (cost=834.17..83439.69 rows=5096 width=59)",
+        "Sort Key: intent_score DESC, lead_id",
+        "Presorted Key: intent_score"
+      ]
+    },
+    "q5_facet_counts": {
+      "runs": 15,
+      "p50_ms": 968.84,
+      "p95_ms": 1095.03,
+      "min_ms": 934.77,
+      "max_ms": 1095.03,
+      "result_rows": 30,
+      "first_ids": [
+        "US",
+        "UK",
+        "IN",
+        "DE",
+        "CA"
+      ],
+      "plan_top": [
+        "Sort  (cost=395644.51..395644.59 rows=30 width=11)",
+        "Sort Key: (count(*)) DESC, country",
+        "->  Finalize GroupAggregate  (cost=395636.18..395643.78 rows=30 width=11)",
+        "Group Key: country"
+      ]
+    },
+    "q6_email_lookup": {
+      "runs": 15,
+      "p50_ms": 0.08,
+      "p95_ms": 0.21,
+      "min_ms": 0.08,
+      "max_ms": 0.21,
+      "result_rows": 1,
+      "first_ids": [
+        "5000000"
+      ],
+      "plan_top": [
+        "Sort  (cost=117.10..117.35 rows=101 width=31)",
+        "Sort Key: lead_id",
+        "->  Index Scan using leads_email_idx on leads  (cost=0.56..113.74 rows=101 width=31)",
+        "Index Cond: (email = 'lucas.schmidt@vertextech-855193.in'::text)"
+      ]
+    },
+    "q7_domain_lookup": {
+      "runs": 15,
+      "p50_ms": 0.13,
+      "p95_ms": 0.24,
+      "min_ms": 0.11,
+      "max_ms": 0.24,
+      "result_rows": 17,
+      "first_ids": [
+        "191528",
+        "317724",
+        "961744",
+        "1401482",
+        "1880903"
+      ],
+      "plan_top": [
+        "Sort  (cost=15.16..15.19 rows=12 width=37)",
+        "Sort Key: lead_id",
+        "->  Index Scan using leads_domain_idx on leads  (cost=0.43..14.94 rows=12 width=37)",
+        "Index Cond: (company_domain = 'trueholdings-1982763.in'::text)"
+      ]
+    },
+    "q8_intent_join": {
+      "runs": 15,
+      "p50_ms": 2400.96,
+      "p95_ms": 2830.17,
+      "min_ms": 2245.92,
+      "max_ms": 2830.17,
+      "result_rows": 50,
+      "first_ids": [
+        "19246",
+        "25046",
+        "50253",
+        "55243",
+        "55705"
+      ],
+      "plan_top": [
+        "Limit  (cost=441061.34..441067.17 rows=50 width=59)",
+        "->  Gather Merge  (cost=441061.34..490599.60 rows=424584 width=59)",
+        "Workers Planned: 2",
+        "->  Sort  (cost=440061.32..440592.05 rows=212292 width=59)"
+      ]
+    }
+  },
+  "postgres_concurrency": [
+    {
+      "workers": 1,
+      "queries": 63,
+      "qps": 4.1,
+      "errors": 0,
+      "runs": 63,
+      "p50_ms": 12.24,
+      "p95_ms": 1024.16,
+      "min_ms": 0.19,
+      "max_ms": 1082.04
+    },
+    {
+      "workers": 2,
+      "queries": 48,
+      "qps": 3.1,
+      "errors": 0,
+      "runs": 48,
+      "p50_ms": 39.34,
+      "p95_ms": 2102.67,
+      "min_ms": 0.22,
+      "max_ms": 2159.54
+    },
+    {
+      "workers": 4,
+      "queries": 53,
+      "qps": 3.3,
+      "errors": 0,
+      "runs": 53,
+      "p50_ms": 45.26,
+      "p95_ms": 3999.06,
+      "min_ms": 0.17,
+      "max_ms": 5867.17
+    },
+    {
+      "workers": 8,
+      "queries": 79,
+      "qps": 4.5,
+      "errors": 0,
+      "runs": 79,
+      "p50_ms": 75.58,
+      "p95_ms": 13816.49,
+      "min_ms": 0.36,
+      "max_ms": 15272.42
+    },
+    {
+      "workers": 16,
+      "queries": 106,
+      "qps": 4.4,
+      "errors": 0,
+      "runs": 106,
+      "p50_ms": 93.14,
+      "p95_ms": 20820.87,
+      "min_ms": 0.54,
+      "max_ms": 22783.81
+    }
+  ],
+  "parity": {
+    "q1_common_filter": {
+      "clickhouse_layouts_identical": true,
+      "postgres_same_row_count": true,
+      "postgres_same_first_rows": true
+    },
+    "q2_niche_filter": {
+      "clickhouse_layouts_identical": true,
+      "postgres_same_row_count": true,
+      "postgres_same_first_rows": true
+    },
+    "q3_tech_tag": {
+      "clickhouse_layouts_identical": true,
+      "postgres_same_row_count": true,
+      "postgres_same_first_rows": true
+    },
+    "q4_no_key_prefix": {
+      "clickhouse_layouts_identical": true,
+      "postgres_same_row_count": true,
+      "postgres_same_first_rows": true
+    },
+    "q5_facet_counts": {
+      "clickhouse_layouts_identical": true,
+      "postgres_same_row_count": true,
+      "postgres_same_first_rows": true
+    },
+    "q6_email_lookup": {
+      "clickhouse_layouts_identical": true,
+      "postgres_same_row_count": true,
+      "postgres_same_first_rows": true
+    },
+    "q7_domain_lookup": {
+      "clickhouse_layouts_identical": true,
+      "postgres_same_row_count": true,
+      "postgres_same_first_rows": true
+    },
+    "q8_intent_join": {
+      "clickhouse_layouts_identical": true,
+      "postgres_same_row_count": true,
+      "postgres_same_first_rows": true
+    }
+  },
+  "finished_at": "2026-12-15T08:08:42+00:00",
+  "clickhouse_projection": {
+    "load_s": 56.9,
+    "q4_no_key_prefix": {
+      "runs": 15,
+      "p50_ms": 8.71,
+      "p95_ms": 52.79,
+      "min_ms": 7.88,
+      "max_ms": 52.79,
+      "rows_read": 32768,
+      "same_result_as_leads_tuned": true
+    },
+    "q1_common_filter": {
+      "runs": 15,
+      "p50_ms": 13.88,
+      "p95_ms": 16.04,
+      "min_ms": 11.19,
+      "max_ms": 16.04,
+      "rows_read": 65536,
+      "same_result_as_leads_tuned": true
+    },
+    "table_bytes_without_projection": 759549944,
+    "projection_bytes": 835138165
+  }
+}

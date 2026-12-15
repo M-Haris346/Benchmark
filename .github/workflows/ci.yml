@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: bench
+          POSTGRES_DB: bench
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      BENCH_PG_DSN: postgresql://postgres:bench@localhost:5432/bench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Correctness tests (50k rows, ClickHouse layouts + Postgres parity)
+        run: pytest -q
+      - name: Small end-to-end benchmark run (200k rows)
+        run: python -m bench.run --scale 200000 --runs 3 --warmup 1 --concurrency-seconds 2 --concurrency-levels 1,4 --dedup-rows 100000 --out ci-smoke.json
+      - name: Render report from the smoke run
+        run: python -m bench.report results/ci-smoke.json --out /tmp/ci-report.md && head -40 /tmp/ci-report.md
